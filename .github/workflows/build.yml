@@ -14,10 +14,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: unzip -o PocketRecorder(1).zip
+      - run: unzip -o PocketRecorder.zip
       - run: gradle build --stacktrace
         working-directory: pocketrec
       - uses: actions/upload-artifact@v4
         with:
           name: pocketrec-jar
           path: pocketrec/build/libs/*.jar
+          
