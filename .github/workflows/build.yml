@@ -1,5 +1,7 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,9 +14,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: unzip -o PocketRecorder.zip
-      - run: gradle build
+      - run: unzip -o PocketRecorder(1).zip
+      - run: gradle build --stacktrace
+        working-directory: pocketrec
       - uses: actions/upload-artifact@v4
         with:
-          name: Recordin-jar
-          path: build/libs/*.jar
+          name: pocketrec-jar
+          path: pocketrec/build/libs/*.jar
