@@ -15,10 +15,16 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: unzip -o PocketRecorder.zip
-      - run: gradle build --stacktrace
+      - name: Build
+        shell: bash
         working-directory: pocketrec
+        run: gradle build 2>&1 | tee ../build-log.txt
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build-log.txt
       - uses: actions/upload-artifact@v4
         with:
           name: pocketrec-jar
           path: pocketrec/build/libs/*.jar
-          
