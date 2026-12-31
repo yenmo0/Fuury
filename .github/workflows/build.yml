@@ -12,10 +12,10 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-      - run: unzip -o lmc-recorder-0.1.0-source.zip
+      - run: unzip -o potatolod-0.1.0-source.zip
       - name: Build
         shell: bash
-        working-directory: lmc
+        working-directory: potatolod
         run: |
           chmod +x gradlew
           ./gradlew build 2>&1 | tee ../build-log.txt
@@ -26,5 +26,5 @@ jobs:
           path: build-log.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: lmc-recorder-jar
-          path: lmc/build/libs/*.jar
+          name: potatolod-jar
+          path: potatolod/build/libs/*.jar
